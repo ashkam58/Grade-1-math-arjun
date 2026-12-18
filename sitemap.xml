@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://learnfun.in/balance-quest/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://learnfun.in/balance-quest/warmup/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://learnfun.in/balance-quest/discover/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://learnfun.in/balance-quest/boss/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ashkam58.github.io/Grade-1-math-arjun/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://ashkam58.github.io/Grade-1-math-arjun/brain-gym/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://ashkam58.github.io/Grade-1-math-arjun/number-lab/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://ashkam58.github.io/Grade-1-math-arjun/quick-look/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://ashkam58.github.io/Grade-1-math-arjun/ten-pop/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://ashkam58.github.io/Grade-1-math-arjun/mystery-box/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://ashkam58.github.io/Grade-1-math-arjun/puzzle-peak/</loc><changefreq>monthly</changefreq></url>
 </urlset>

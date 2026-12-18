@@ -282,7 +282,7 @@
         el.addEventListener('click', (e) => {
           if (e.target.closest('[data-close]')) this.close();
           const t = e.target.closest('[data-tab]'); if (t) this.render(t.dataset.tab);
-          if (e.target.closest('[data-reset]') && confirm('Reset all Balance Quest progress and the activity log on this device?')) {
+          if (e.target.closest('[data-reset]') && confirm('Reset all Puzzle Quest progress and the activity log on this device?')) {
             Object.keys(localStorage).filter((k) => k.startsWith('bq_') && !/^bq_(sfx|music|voice)$/.test(k)).forEach((k) => localStorage.removeItem(k));
             location.reload();
           }
@@ -342,7 +342,7 @@
     const top = document.createElement('header');
     top.className = 'topbar';
     top.innerHTML = `
-      <a class="icon-btn" href="${hub}" aria-label="Back to Balance Quest hub" title="Hub">🏠</a>
+      <a class="icon-btn" href="${hub}" aria-label="Back to Puzzle Quest hub" title="Hub">🏠</a>
       <div class="tb-title"><span aria-hidden="true">${icon}</span><span class="t-text">${LF.esc(title)}</span></div>
       <div class="tb-progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
       <span class="tb-spacer"></span>

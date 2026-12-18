@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { $, $$, esc, audio: A } = LF;
-  const APP = 'Discover: Balance Lab';
+  const APP = 'Number Lab: Mystery Box';
   const CAP = 14;
 
   const SCENES = [
@@ -12,36 +12,34 @@
     { id: 't2', tier: 'easy', kind: 'tinker', L: 3, R: 9, title: 'Fix the tilt', say: 'Now the right side is heavier. Balance it! Can you do it by taking cubes away?' },
     { id: 'p1', tier: 'easy', kind: 'predict', L: 8, R: 5, side: 'R', choices: [2, 3, 4], ans: 3, title: 'Predict!', say: 'Predict before you try! How many cubes must we add to the RIGHT side?' },
     { id: 'p2', tier: 'easy', kind: 'predict', L: 6, R: 11, side: 'L', choices: [4, 5, 6], ans: 5, title: 'Predict again', say: 'This time we add to the LEFT side. How many cubes balance it?' },
-    { id: 'd1', tier: 'easy', kind: 'demo', eq: { Lb: 1, Lc: 3, Rb: 0, Rc: 7, v: 4 }, title: 'I do: watch my trick' },
-    { id: 's1', tier: 'easy', kind: 'solve', guided: true, eq: { Lb: 1, Lc: 5, Rb: 0, Rc: 9, v: 4 }, title: 'We do: together' },
-    { id: 's2', tier: 'medium', kind: 'solve', eq: { Lb: 1, Lc: 6, Rb: 0, Rc: 13, v: 7 }, title: 'You do' },
+    { id: 'd1', tier: 'easy', kind: 'demo', eq: { Lb: 1, Lc: 3, Rb: 0, Rc: 7, v: 4 }, title: 'Watch my trick' },
+    { id: 's1', tier: 'easy', kind: 'solve', guided: true, eq: { Lb: 1, Lc: 5, Rb: 0, Rc: 9, v: 4 }, title: 'Let us do it together' },
+    { id: 's2', tier: 'medium', kind: 'solve', eq: { Lb: 1, Lc: 6, Rb: 0, Rc: 13, v: 7 }, title: 'Your turn' },
     { id: 's3', tier: 'medium', kind: 'solve', eq: { Lb: 0, Lc: 11, Rb: 1, Rc: 3, v: 8 }, title: 'Box on the right!' },
     { id: 'r1', tier: 'medium', kind: 'rule', rule: 1 },
-    { id: 's4', tier: 'medium', kind: 'solve', eq: { Lb: 2, Lc: 1, Rb: 0, Rc: 7, v: 3 }, title: 'Two mystery boxes' },
-    { id: 's5', tier: 'medium', kind: 'solve', eq: { Lb: 2, Lc: 4, Rb: 0, Rc: 12, v: 4 }, title: 'Twins again' },
-    { id: 's6', tier: 'hard', kind: 'solve', eq: { Lb: 3, Lc: 0, Rb: 0, Rc: 12, v: 4 }, title: 'Triplets' },
-    { id: 's7', tier: 'hard', kind: 'solve', eq: { Lb: 2, Lc: 2, Rb: 1, Rc: 7, v: 5 }, title: 'Boxes on BOTH sides!' },
-    { id: 's8', tier: 'hard', kind: 'solve', eq: { Lb: 3, Lc: 1, Rb: 1, Rc: 9, v: 4 }, title: 'Mega balance' },
+    { id: 's4', tier: 'medium', kind: 'solve', eq: { Lb: 1, Lc: 2, Rb: 0, Rc: 11, v: 9 }, title: 'A heavy box' },
+    { id: 's5', tier: 'hard', kind: 'solve', eq: { Lb: 1, Lc: 9, Rb: 0, Rc: 12, v: 3 }, title: 'Lots of cubes' },
+    { id: 's6', tier: 'hard', kind: 'solve', eq: { Lb: 0, Lc: 15, Rb: 1, Rc: 8, v: 7 }, title: 'Fifteen cubes!' },
     { id: 'r2', tier: 'hard', kind: 'rule', rule: 2 },
     { id: 'a1', tier: 'medium', kind: 'abstract', q: '□ + 4 = 9', a: 5, eq: { Lb: 1, Lc: 4, Rb: 0, Rc: 9 } },
     { id: 'a2', tier: 'medium', kind: 'abstract', q: '12 = □ + 5', a: 7, eq: { Lb: 0, Lc: 12, Rb: 1, Rc: 5 } },
-    { id: 'a3', tier: 'medium', kind: 'abstract', q: '□ + □ = 14', a: 7, eq: { Lb: 2, Lc: 0, Rb: 0, Rc: 14 } },
-    { id: 'a4', tier: 'medium', kind: 'abstract', q: '□ + □ + 3 = 11', a: 4, eq: { Lb: 2, Lc: 3, Rb: 0, Rc: 11 } },
-    { id: 'a5', tier: 'hard', kind: 'abstract', q: '9 − □ = 4', a: 5, hint: 'Start with 9 cubes, take some away, and 4 are left. How many went? Same as 4 + □ = 9.' },
-    { id: 'a6', tier: 'hard', kind: 'abstract', q: '□ − 3 = 8', a: 11, hint: 'Something take away 3 leaves 8. Put the 3 back: 8 + 3.' },
-    { id: 'a7', tier: 'hard', kind: 'abstract', q: '□ + □ + 1 = □ + 6', a: 5, eq: { Lb: 2, Lc: 1, Rb: 1, Rc: 6 } },
-    { id: 'a8', tier: 'hard', kind: 'abstract', q: '2 + □ + □ = □ + 10', a: 8, eq: { Lb: 2, Lc: 2, Rb: 1, Rc: 10 } },
-    { id: 'a9', tier: 'boss', kind: 'abstract', q: '□ + □ + □ = □ + 10', a: 5, eq: { Lb: 3, Lc: 0, Rb: 1, Rc: 10 } },
-    { id: 'a10', tier: 'boss', kind: 'abstract', q: '20 = □ + □ + □ + □ + 4', a: 4, hint: 'Take 4 off both sides: 16 = four boxes. Share 16 into 4 equal groups.' },
+    { id: 'a3', tier: 'medium', kind: 'abstract', q: '3 + □ = 10', a: 7, eq: { Lb: 1, Lc: 3, Rb: 0, Rc: 10 } },
+    { id: 'a4', tier: 'medium', kind: 'abstract', q: '□ + 6 = 14', a: 8, eq: { Lb: 1, Lc: 6, Rb: 0, Rc: 14 } },
+    { id: 'a5', tier: 'medium', kind: 'abstract', q: '10 = □ + 2', a: 8, eq: { Lb: 0, Lc: 10, Rb: 1, Rc: 2 } },
+    { id: 'a6', tier: 'hard', kind: 'abstract', q: '9 − □ = 4', a: 5, hint: 'Start with 9, take some away, and 4 are left. Count up from 4 to 9.' },
+    { id: 'a7', tier: 'hard', kind: 'abstract', q: '□ − 3 = 5', a: 8, hint: 'Something take away 3 leaves 5. Put the 3 back: 5 + 3.' },
+    { id: 'a8', tier: 'hard', kind: 'abstract', q: '15 = 10 + □', a: 5, eq: { Lb: 0, Lc: 15, Rb: 1, Rc: 10 } },
+    { id: 'a9', tier: 'boss', kind: 'abstract', q: '□ + 7 = 7 + 6', a: 6, hint: 'Both sides have a 7! So the box must match the other number.' },
+    { id: 'a10', tier: 'boss', kind: 'abstract', q: '8 + □ = 10 + 3', a: 5, eq: { Lb: 1, Lc: 8, Rb: 0, Rc: 13 } },
   ];
   SCENES.forEach((s) => { if (s.eq && s.a != null) s.eq.v = s.a; });
 
-  const prog = LF.progress('discover');
+  const prog = LF.progress('lab2');
   let idx = Math.min(prog.idx || 0, SCENES.length - 1);
   let st = {};
   const card = $('#card');
 
-  LF.chrome({ title: 'Balance Lab', icon: '⚖️' });
+  LF.chrome({ title: 'Mystery Box', icon: '⚖️' });
   LF.teacher.appName = APP;
 
   /* ---------- helpers ---------- */
@@ -61,7 +59,7 @@
 
   function go(i) {
     idx = Math.max(0, Math.min(SCENES.length - 1, i));
-    prog.idx = idx; LF.saveProgress('discover', prog);
+    prog.idx = idx; LF.saveProgress('lab2', prog);
     LF.setProgress(Object.keys(prog.done).length / SCENES.length);
     const S = SCENES[idx];
     if (st.pad) st.pad.destroy();
@@ -74,7 +72,7 @@
   function finish(stars) {
     const S = st.S; st.solved = true;
     prog.done[S.id] = true; prog.stars[S.id] = Math.max(prog.stars[S.id] || 0, stars);
-    LF.saveProgress('discover', prog); LF.setProgress(Object.keys(prog.done).length / SCENES.length);
+    LF.saveProgress('lab2', prog); LF.setProgress(Object.keys(prog.done).length / SCENES.length);
     $$('.path button')[idx]?.classList.add('done');
   }
   const nextBtn = () => `<button class="btn big mint" data-next>${idx === SCENES.length - 1 ? 'Finish Lab' : 'Next'} ▶</button>`;
@@ -405,15 +403,14 @@
       <div class="rule"><h3>THE FAIR RULE</h3>
         <p style="font-weight:800;font-size:1.2rem;margin:.3em 0">Whatever you do to one side, do to the <u>other</u> side. The scale stays balanced!</p>
         <div class="math">□ + 5 = 9</div><br><div class="math">take 5 from both sides</div><br><div class="math">□ = 4</div></div>
-      <p class="lead">Mathematicians use this rule to solve equations. You just did real algebra! 🤯</p>`
+      <p class="lead">This is how mathematicians find a missing number. 🤯</p>`
       : `<h2>🧠 Name the Rule</h2>
       <div class="rule"><h3>MEET THE EQUALS SIGN =</h3>
         <p style="font-weight:800;font-size:1.2rem;margin:.3em 0">“=” does not mean “the answer comes next”. It means <u>both sides weigh the same</u>, like a balanced scale.</p>
-        <div class="math">12 = □ + 5</div> <span style="font-weight:800">is fine too!</span><br>
-        <div class="math">□ + 3 = 7 &nbsp;→&nbsp; x + 3 = 7</div>
-        <p style="font-weight:800;margin:.4em 0 0">Grown-ups call the mystery box <b>x</b>. Now you know their secret!</p></div>`)
+        <div class="math">□ + 3 = 7</div><br>
+        <div class="math">7 = □ + 3</div> <span style="font-weight:800">means the same thing!</span></div>`)
       + `<div class="actions"><button class="btn big blue" data-next>I've got it! ▶</button></div>`;
-    LF.say(S.rule === 1 ? 'The fair rule: whatever you do to one side, do to the other side!' : 'Equals means both sides weigh the same. And grown-ups call the box x!', 'happy');
+    LF.say(S.rule === 1 ? 'The fair rule: whatever you do to one side, do to the other side!' : 'Equals means both sides weigh the same, like a balanced scale!', 'happy');
     gsap.fromTo(card.querySelectorAll('.rule .math'), { x: -40, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.35, delay: 0.3, duration: 0.5, ease: 'back.out(2)' });
     finish(3); bindNext();
   }
@@ -427,8 +424,8 @@
       let q, eq;
       if (t === 0) { const a = r(1, 9); q = `□ + ${a} = ${v + a}`; eq = { Lb: 1, Lc: a, Rb: 0, Rc: v + a }; }
       else if (t === 1) { const a = r(1, 6); q = `${v + a} = ${a} + □`; eq = { Lb: 0, Lc: v + a, Rb: 1, Rc: a }; }
-      else if (t === 2) { const v2 = r(2, 5), a = r(1, 4); q = `□ + □ + ${a} = ${2 * v2 + a}`; eq = { Lb: 2, Lc: a, Rb: 0, Rc: 2 * v2 + a }; items.push({ id: 'b' + Date.now() + i, tier: 'bonus', kind: 'abstract', q, a: v2, eq: Object.assign(eq, { v: v2 }) }); continue; }
-      else if (t === 3) { const a = r(1, 3); const b = v + a; q = `□ + □ + ${a} = □ + ${b}`; eq = { Lb: 2, Lc: a, Rb: 1, Rc: b }; }
+      else if (t === 2) { const a = r(1, 9); q = `${a} + □ = ${v + a}`; eq = { Lb: 1, Lc: a, Rb: 0, Rc: v + a }; }
+      else if (t === 3) { const a = r(2, 6); q = `□ − ${a} = ${v}`; eq = null; items.push({ id: 'b' + Date.now() + i, tier: 'bonus', kind: 'abstract', q, a: v + a, eq: null, hint: `Put the ${a} back: ${v} + ${a}.` }); continue; }
       else { const total = v + r(1, 8); q = `${total} − □ = ${total - v}`; eq = null; }
       items.push({ id: 'b' + Date.now() + i, tier: 'bonus', kind: 'abstract', q, a: v, eq: eq ? Object.assign(eq, { v }) : null, hint: eq ? null : 'Count up from the answer to the start: what plus the right side makes the start?' });
     }
@@ -437,12 +434,12 @@
   }
 
   function finishApp() {
-    prog.completed = true; LF.saveProgress('discover', prog);
+    prog.completed = true; LF.saveProgress('lab2', prog);
     const vals = SCENES.filter((s) => s.tier !== 'bonus').map((s) => prog.stars[s.id] || 0);
     const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
     LF.log({ app: APP, id: 'complete', prompt: 'Completed Balance Lab', answer: `${avg} stars`, correct: true, hints: 0, ms: 0 });
-    LF.complete({ title: 'LAB MASTER!', stars: Math.max(1, avg), text: 'You solved equations with boxes on BOTH sides. That is real algebra! Ready for the Boss Battle?',
-      next: '../boss/index.html', nextLabel: 'Next: Shape Code Boss',
+    LF.complete({ title: 'BOX CRACKER!', stars: Math.max(1, avg), text: 'You can find any missing number with the fair rule. Ready for Puzzle Peak?',
+      next: '../puzzle-peak/index.html', nextLabel: 'Next: Puzzle Peak',
       extra: [{ label: '🎲 Bonus: 10 more', action: bonusRound }, { label: '↺ Replay', action: () => go(0) }] });
   }
 
@@ -457,10 +454,9 @@
   }
   function absSteps(S) {
     if (S.eq) return solveSteps(S.eq);
-    if (S.id === 'a5') return ['9 − □ = 4', 'this means 4 + □ = 9', 'count on from 4 to 9: 5 steps', '□ = 5'];
-    if (S.id === 'a6') return ['□ − 3 = 8', 'put the 3 back: □ = 8 + 3', '□ = 11'];
-    if (S.id === 'a10') return ['20 = □ + □ + □ + □ + 4', 'take 4 off both sides: 16 = □ + □ + □ + □', 'share 16 into 4: □ = 4'];
-    const m = S.q.match(/(\d+) − □ = (\d+)/); if (m) return [S.q, `${m[2]} + □ = ${m[1]}`, `□ = ${m[1] - m[2]}`];
+    let m = S.q.match(/^(\d+) − □ = (\d+)$/); if (m) return [S.q, `same as ${m[2]} + □ = ${m[1]}`, `count up from ${m[2]} to ${m[1]}: □ = ${m[1] - m[2]}`];
+    m = S.q.match(/^□ − (\d+) = (\d+)$/); if (m) return [S.q, `put the ${m[1]} back: □ = ${m[2]} + ${m[1]}`, `□ = ${+m[2] + +m[1]}`];
+    m = S.q.match(/^□ \+ (\d+) = \1 \+ (\d+)$/); if (m) return [S.q, `both sides have ${m[1]}`, `so □ = ${m[2]}`];
     return [S.hint || ''];
   }
   function buildSolutions() {
@@ -479,8 +475,8 @@
 
   LF.teacher.solutions = buildSolutions();
   LF.intro({
-    title: 'BALANCE LAB', color: 'var(--blue)', kicker: 'Discover & Learn Studio · App 2 of 3',
-    panels: ['Play with a real scale', 'Unmask mystery boxes', 'Learn the secret of x'],
+    title: 'MYSTERY BOX', color: 'var(--blue)', kicker: 'Number Lab · Station 3 of 3',
+    panels: ['Play with a real scale', 'Unmask mystery boxes', 'Find the missing number'],
     button: prog.idx ? 'Continue' : 'Open the lab', onStart: () => go(idx),
   });
   LF.say('Welcome to the Balance Lab! Scientists, put your goggles on.', 'happy', false);

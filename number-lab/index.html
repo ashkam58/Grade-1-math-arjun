@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Lab – Quick Look, Ten Pop and Mystery Box for Grade 1 | LearnFun</title>
+<meta name="description" content="Number Lab: three hands-on number-sense stations for Grade 1 – dot-flash grouping, friends of 10 and 20, and missing numbers on a balance scale.">
+<link rel="canonical" href="https://ashkam58.github.io/Grade-1-math-arjun/number-lab/">
+<meta property="og:title" content="Number Lab | LearnFun">
+<meta property="og:description" content="See groups, make 10, find the missing number.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFD23F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Bangers&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/core.css">
+<style>
+  .lab{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+  .lab-head{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;padding:20px;margin-bottom:22px}
+  .lab-head h1{font:400 clamp(2.4rem,7vw,4rem)/1 var(--font-fx);letter-spacing:2px;color:var(--blue);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+  .lab-head p{font-weight:800;font-size:1.15rem;margin:.4em 0 0}
+  .stations{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .station{display:flex;flex-direction:column;gap:8px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+  .station:hover{transform:translate(-3px,-6px) rotate(-.6deg);box-shadow:12px 14px 0 var(--ink)}
+  .station .art{height:110px;border:3px solid var(--ink);border-radius:18px;display:grid;place-items:center;font:800 2.6rem var(--font-h)}
+  .station h2{font-size:1.6rem}
+  .station p{margin:0;font-weight:700;color:var(--muted)}
+  .station .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+  .step{font:400 1.6rem var(--font-fx);color:#fff;-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 3px 0 var(--ink)}
+  @media (max-width:860px){.stations{grid-template-columns:1fr}.lab-head{grid-template-columns:90px 1fr}}
+</style>
+</head>
+<body>
+<main class="lab" id="main">
+  <section class="panel lab-head">
+    <div class="mascot" data-mood="happy" id="pip" role="img" aria-label="Pip the mascot"></div>
+    <div><span class="tag medium">App 2 of 3</span><h1>NUMBER LAB</h1><p>Three stations, in order: <b>see</b> numbers in groups → <b>make</b> 10 and 20 → <b>find</b> the missing number.</p></div>
+  </section>
+  <div class="stations">
+    <a class="panel station" href="../quick-look/index.html" data-key="quicklook" data-total="9">
+      <div class="art" style="background:#BFD2FF">●●●●● ●●</div><span class="step" style="color:var(--blue)">STATION 1</span>
+      <h2>👀 Quick Look</h2><p>Dots flash for 2 seconds. See the groups and say how many!</p>
+      <div class="meta"><span class="tag easy">35 flashes</span><span class="prog"></span></div></a>
+    <a class="panel station" href="../ten-pop/index.html" data-key="tenpop" data-total="15">
+      <div class="art" style="background:#FFE48A">7 + 3 🫧</div><span class="step" style="color:var(--pink)">STATION 2</span>
+      <h2>🫧 Ten Pop</h2><p>Pop bubbles that make 10, then 12, 15 and 20, with a live ten-frame.</p>
+      <div class="meta"><span class="tag medium">15 levels</span><span class="prog"></span></div></a>
+    <a class="panel station" href="../mystery-box/index.html" data-key="lab2" data-total="23">
+      <div class="art" style="background:#BDF3EA">□ + 3 = 7</div><span class="step" style="color:var(--mint)">STATION 3</span>
+      <h2>⚖️ Mystery Box</h2><p>A box hides a number on a balance scale. Keep it fair and find it!</p>
+      <div class="meta"><span class="tag hard">23 steps</span><span class="prog"></span></div></a>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+(function () {
+  LF.chrome({ title: 'Number Lab', icon: '🔬', showCoach: false });
+  const pip = document.getElementById('pip'); pip.innerHTML = LF.mascotSVG;
+  pip.addEventListener('click', () => { LF.moodFor('dance', 1800); LF.audio.fanfare(); });
+  let done = 0, total = 0;
+  document.querySelectorAll('.station').forEach((s, i) => {
+    const p = LF.progress(s.dataset.key), t = +s.dataset.total, d = Math.min(t, Object.keys(p.done || {}).length);
+    done += d; total += t;
+    s.querySelector('.prog').textContent = p.completed ? '⭐ done' : d ? `${d}/${t}` : 'New!';
+    s.addEventListener('pointerenter', () => LF.audio.note(5 + i * 2));
+  });
+  LF.setProgress(done / total);
+  gsap.from('.station', { y: 50, opacity: 0, stagger: 0.12, duration: 0.6, ease: 'back.out(1.7)' });
+})();
+</script>
+</body>
+</html>
