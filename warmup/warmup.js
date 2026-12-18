@@ -35,17 +35,15 @@
     { id: 'w4', tier: 'easy', type: 'tri', size: 6, target: 10, given: { A: 1 },
       say: 'Sides make 10. Only the top corner is ready. Which numbers belong in the other corners?' },
     { id: 'r1', tier: 'medium', type: 'rule' },
-    { id: 'w5', tier: 'medium', type: 'predict', q: 'Corners are 2, 4 and 6. What will the magic sum be?', choices: ['10', '11', '12'], answer: 1,
-      nudge: 'Try the trick: 21 plus the corners, then share into 3 sides.',
-      why: '1+2+3+4+5+6 = 21. Corners count again: 21 + 12 = 33. Share 33 into 3 sides: 11 each!' },
+    { id: 'w5', tier: 'medium', type: 'tri', size: 6, target: 11, given: { A: 2, B: 4, C: 6 }, mystery: true,
+      say: 'Mystery puzzle! The corners are 2, 4 and 6, but nobody knows the magic number. Put 1, 3 and 5 in the middles so all three sides are the SAME.' },
     { id: 'w6', tier: 'medium', type: 'tri', size: 6, target: 11, given: {}, say: 'Your turn to be the boss of the corners. Magic sum 11, no help!' },
     { id: 'w7', tier: 'medium', type: 'tri', size: 6, target: 9, given: {}, say: 'The smallest magic sum, 9. Which corners make it work?' },
     { id: 'w8', tier: 'medium', type: 'tri', size: 6, target: 12, given: {}, say: 'The biggest magic sum, 12. Build it from scratch!' },
     { id: 'w9', tier: 'hard', type: 'tri', size: 9, target: 17, given: { A: 1, B: 2, C: 3 },
       say: 'Mega triangle! Numbers 1 to 9. Four circles on each side. Every side makes 17.' },
-    { id: 'w10', tier: 'hard', type: 'predict', q: 'Mega triangle (1 to 9). Corners are 7, 8 and 9. Magic sum?', choices: ['21', '23', '25'], answer: 1,
-      nudge: '1 to 9 adds up to 45. Add the corners again, then share into 3.',
-      why: '45 + 7 + 8 + 9 = 69. Share 69 into 3 sides: 23 each!' },
+    { id: 'w10', tier: 'hard', type: 'tri', size: 9, target: 23, given: { A: 7, B: 8, C: 9 }, mystery: true,
+      say: 'Mega mystery! Corners are 7, 8 and 9. Fill the middles so all three sides are the SAME. Which magic number will appear?' },
     { id: 'w11', tier: 'hard', type: 'tri', size: 9, target: 20, given: { A: 4, B: 5, C: 6 }, say: 'Mega triangle, sides make 20. Corners are set. Pairs on each side must fit!' },
     { id: 'w12', tier: 'hard', type: 'tri', size: 9, target: 23, given: {}, say: 'Sides make 23. You already know the corners. Go!' },
     { id: 'w13', tier: 'boss', type: 'tri', size: 9, target: 21, given: {}, say: 'Boss puzzle! Sides make 21. First work out what the corners add up to.' },
@@ -112,8 +110,8 @@
     }).join('');
     card.innerHTML = head(L) + `
       <div class="row" style="justify-content:space-between">
-        <h2>Make every side = ${L.target}</h2>
-        <div class="target" aria-label="Magic sum ${L.target}">✨ <b>${L.target}</b></div>
+        <h2>${L.mystery ? 'Make all 3 sides the SAME' : 'Make every side = ' + L.target}</h2>
+        <div class="target" id="targetBadge" aria-label="Magic sum ${L.mystery ? 'is a mystery' : L.target}">✨ <b>${L.mystery ? '?' : L.target}</b></div>
       </div>
       <p class="lead" style="margin-bottom:4px">Numbers ${L.size === 6 ? '1 to 6' : '1 to 9'}, each used once. Drag, or tap a number then a circle.</p>
       <div class="board n${L.size}" id="board" style="margin-bottom:34px">
@@ -179,8 +177,9 @@
     const sums = sideSums();
     sums.forEach((s, i) => {
       const el = card.querySelector(`.sidesum[data-side="${i}"]`);
-      const hit = s.full && s.sum === L.target;
-      el.innerHTML = `${s.sum}<small>${hit ? 'yes!' : 'of ' + L.target}</small>`;
+      const allFull = sums.every((x) => x.full), allSame = allFull && sums.every((x) => x.sum === sums[0].sum);
+      const hit = L.mystery ? allSame : s.full && s.sum === L.target;
+      el.innerHTML = `${s.sum}<small>${hit ? 'yes!' : L.mystery ? 'total' : 'of ' + L.target}</small>`;
       el.classList.toggle('hit', hit); el.classList.toggle('off', s.full && !hit);
       el.setAttribute('aria-label', `${SIDE_NAME[i]} total ${s.sum}`);
       if (hit && !st.hitSides[i]) { gsap.fromTo(el, { scale: 1.5 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,.4)' }); A.chord(i); }
@@ -200,7 +199,8 @@
       finishLevel(stars);
       if (!st.shown) LF.celebrate(['ZAP!', 'POW!', 'BOOM!', 'WOW!', 'KAPOW!'][idx % 5]);
       $('#fb').className = 'feedback good';
-      $('#fb').innerHTML = `🎉 Every side makes ${L.target}! Corners: ${CORNERS.map((k) => st.placed[k]).join(' + ')} = ${cs}. ${nextBtn()}`;
+      if (L.mystery) { const tb = $('#targetBadge b'); tb.textContent = L.target; gsap.fromTo('#targetBadge', { scale: 1.6, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'elastic.out(1,.4)' }); }
+      $('#fb').innerHTML = `🎉 ${L.mystery ? (st.shown ? 'The magic number is ' : 'You found the magic number: ') + L.target + '!' : 'Every side makes ' + L.target + '!'} Corners: ${CORNERS.map((k) => st.placed[k]).join(' + ')} = ${cs}. ${nextBtn()}`;
       LF.say(st.shown ? `Here is one way. Corners add up to ${cs}. Study it, then try the next one!` : `Magic! All three sides make ${L.target}. Your corners add up to ${cs}.`, st.shown ? 'encourage' : 'celebrate');
       bindNext();
     } else {
@@ -208,7 +208,10 @@
       const need = cornerSum(L);
       const off = sums.map((s, i) => ({ i, d: s.sum - L.target })).filter((x) => x.d !== 0);
       const o = off[0];
-      const msg = cs !== need
+      const sorted = sums.map((x, i) => ({ i, s: x.sum })).sort((a, b) => b.s - a.s);
+      const msg = L.mystery
+        ? `Sides make ${sums.map((x) => x.sum).join(', ')}. Not the same yet! The ${SIDE_NAME[sorted[0].i]} is the biggest, so give it a smaller middle number.`
+        : cs !== need
         ? `So close! Sides make ${sums.map((s) => s.sum).join(', ')}. Corners add to ${cs}. Try ${cs > need ? 'smaller' : 'bigger'} corner numbers.`
         : `Your corners are great! The ${SIDE_NAME[o.i]} is ${Math.abs(o.d)} too ${o.d > 0 ? 'big' : 'small'}. Swap two middle numbers.`;
       LF.log({ app: APP, id: L.id, prompt: `Magic triangle (${L.size}) sum ${L.target}`, answer: arr, correct: false, hints: st.hints, ms: Date.now() - st.t0, concept: 'Magic triangle: corners count twice',
@@ -222,7 +225,19 @@
     const L = st.L; if (st.solved) return;
     st.hints++; A.tap();
     const S = sol(L), need = cornerSum(L);
-    if (st.hints === 1) {
+    if (L.mystery && st.hints === 1) {
+      const g = GEO[L.size];
+      const big = g.sides.map((sd, i) => ({ i, c: S[sd[0]] + S[sd[sd.length - 1]], a: S[sd[0]], b: S[sd[sd.length - 1]] })).sort((x, y) => y.c - x.c)[0];
+      const msg = `The ${SIDE_NAME[big.i]} has the biggest corners, ${big.a} and ${big.b}. So it needs the SMALLEST middle${L.size === 9 ? ' numbers' : ' number'}.`;
+      LF.say(msg, 'think'); $('#fb').className = 'feedback info'; $('#fb').textContent = '💡 ' + msg;
+      card.querySelector(`.sidesum[data-side="${big.i}"]`).classList.add('wiggle');
+    } else if (L.mystery || st.hints >= 3) {
+      const k = CORNERS.concat(Object.keys(S).filter((x) => !CORNERS.includes(x))).find((key) => st.placed[key] !== S[key] && L.given[key] == null);
+      if (!k) return;
+      for (const key in st.placed) if (st.placed[key] === S[k] && L.given[key] == null) delete st.placed[key];
+      LF.say(`I'll place one for you: ${S[k]} goes here.`, 'encourage');
+      place(S[k], k);
+    } else if (st.hints === 1) {
       $$('.slot.corner', card).forEach((el) => el.classList.add('glow'));
       setTimeout(() => $$('.slot.glow', card).forEach((el) => el.classList.remove('glow')), 3500);
       LF.say('Corners sit on TWO sides, so they count twice. Choose the corners first!', 'think');
@@ -302,11 +317,12 @@
         <p style="font-weight:800;font-size:1.15rem;margin:.3em 0">Add up all three sides. Middles get counted once. Corners get counted <u>twice</u>, because they live on two sides.</p>
         <div class="rule-twice" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map((n) => `<span class="${n <= 3 ? '' : ''}">${n}</span>`).join('')}<span style="border:0;background:none">+</span>
           <span class="c">C</span><span class="c">C</span><span class="c">C</span></div>
-        <div class="math">1+2+3+4+5+6 = 21</div><br>
-        <div class="math">3 sides = 21 + corners</div><br>
-        <div class="math">magic sum = (21 + corners) ÷ 3</div>
+        <p style="font-weight:800;font-size:1.15rem;margin:.6em 0 .2em">So: <b>small corners → small sides</b>. <b>Big corners → big sides.</b></p>
+        <div class="math">corners 1, 2, 3 → sides make 9</div><br>
+        <div class="math">corners 4, 5, 6 → sides make 12</div>
       </div>
-      <p class="lead">Check it: corners 1, 2, 3 → 21 + 6 = 27 → 27 ÷ 3 = <b>9</b> ✔</p>
+      <details class="lead" style="margin-top:8px"><summary style="cursor:pointer">🤓 Grown-up shortcut (optional)</summary>
+        1+2+3+4+5+6 = 21. Magic sum = (21 + corners) ÷ 3. Corners 1, 2, 3 → 27 ÷ 3 = 9.</details>
       <div class="actions"><button class="btn big blue" data-next>I've got it! ▶</button></div>`;
     LF.say('Here is the secret rule. Corners count twice, because each corner lives on two sides!', 'happy');
     gsap.fromTo(card.querySelectorAll('.rule .math'), { x: -40, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.35, delay: 0.3, duration: 0.5, ease: 'back.out(2)', onComplete: () => A.chord(1) });
@@ -337,7 +353,7 @@
         const ends = S[s[0]] + S[s[s.length - 1]]; const mids = s.slice(1, -1).map((k) => S[k]);
         return `${SIDE_NAME[i][0].toUpperCase() + SIDE_NAME[i].slice(1)}: ${S[s[0]]} + ${S[s[s.length - 1]]} = ${ends}, so the middle${mids.length > 1 ? 's need' : ' needs'} ${L.target - ends} → ${mids.join(' + ')}.`;
       }));
-      return { tier: L.tier, title: `Magic sum ${L.target} (${L.size} circles${Object.keys(L.given).length ? ', given ' + Object.entries(L.given).map(([k, v]) => k + '=' + v).join(', ') : ''})`,
+      return { tier: L.tier, title: `${L.mystery ? 'Mystery sum (find it): ' : 'Magic sum '}${L.target} (${L.size} circles${Object.keys(L.given).length ? ', given ' + Object.entries(L.given).map(([k, v]) => k + '=' + v).join(', ') : ''})`,
         q: `Place ${L.size === 6 ? '1–6' : '1–9'} so every side adds to ${L.target}. (A = top, B = bottom-left, C = bottom-right corner.)`,
         answer: g.sides.map((s) => s.map((k) => S[k]).join('-')).join(' | '),
         steps, misconception: 'Putting the biggest numbers in the middles, or fixing one side at a time without planning the corners. Other arrangements (rotations/reflections) are also correct.' };
